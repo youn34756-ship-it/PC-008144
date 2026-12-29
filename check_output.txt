@@ -1166,3 +1166,438 @@ Torque.noNeckEveryHeight {D : List Site} {L R : Levels} (nd : D.Nodup) (bal : Ba
 'Torque.noNeckEveryHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking 289 project modules over 8 direct external imports
 Kernel replay passed for 25913 declarations.
+
+--- Topological disk extension and combined kernel replay ---
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+All 289 earlier sources compared byte for byte to the clean build.
+GridGeometry
+'Torque.Geometry.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridInside
+'Torque.Geometry.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridLift
+'Torque.Geometry.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.sameChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridPhase
+'Torque.Geometry.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridCurl
+'Torque.Geometry.curl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.telescopeZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridFrame
+'Torque.Geometry.rowToEast' depends on axioms: [propext, Classical.choice, Quot.sound]
+TopologicalDisk
+'Torque.Geometry.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.diskClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.diskPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.diskAllHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.diskNoNeck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.diskNoNeckHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torque.Solid : List Site → Prop :=
+fun D => Connected fun x => x ∉ D
+def Torque.Connected : Board → Prop :=
+fun B =>
+  ∀ (U : Site → Prop),
+    (∀ (p : Hop), B (src p) → B (dst p) → U (src p) → U (dst p)) → ∀ (o : Site), B o → U o → ∀ (v : Site), B v → U v
+def Torque.NoNeck : List Site → Prop :=
+fun D => ∀ (p : Hop), src p ∈ D → dst p ∈ D → Connected (disk (remainder D p))
+def Torque.NontrivialBase : Board → Prop :=
+fun B => ∃ o p q r, Fork B o p q r
+def Torque.Balanced : List Site → Prop :=
+fun D => (List.filter color D).length = (List.filter (fun v => !color v) D).length
+def Torque.Cylinder : Board → List (List Hop) → Prop :=
+fun B L => matchings B true L ∧ finish true L = true ∧ fill B noneV L noneV
+def Torque.Linked : Board → Levels → Levels → Prop :=
+fun B L R => Padded B color true color true L R
+def Torque.Padded : Board → Bits → Bool → Bits → Bool → Levels → Levels → Prop :=
+fun B s b t c L R => ∃ m n, Fixed B s b t c (L ++ pads m) (R ++ pads n)
+def Torque.twist : List (List Hop) → ℤ :=
+fun L => quarters L / 4
+def Torque.Complete : {D : List Site} → D.Nodup → Prop :=
+fun {D} nd => Function.Bijective ⇑(twistHom nd)
+Torque.Mask.cylinderResult {D : List Site} (nd : D.Nodup) (conn : Connected (disk D)) (nt : NontrivialBase (disk D))
+  (solid : Solid D) (nn : NoNeck D) (bal : Torque.Balanced D) :
+  (∀ (L R : List (List Hop)), Cylinder (disk D) L → Cylinder (disk D) R → twist L = twist R → Linked (disk D) L R) ∧
+    ∀ (z : ℤ), ∃ L, Cylinder (disk D) L ∧ twist L = z
+Torque.noNeckIff {D : List Site} (nd : D.Nodup) (inh : ∃ x, x ∈ D) (bal : Torque.Balanced D) (conn : Connected (disk D))
+  (solid : Solid D) (nn : NoNeck D) : Complete nd ↔ NontrivialBase (disk D)
+Torque.noNeckPhysical {D : List Site} (nd : D.Nodup) (inh : ∃ x, x ∈ D) (bal : Torque.Balanced D)
+  (conn : Connected (disk D)) (solid : Solid D) (nn : NoNeck D) :
+  ((∀ (L R : List (List Hop)), Cylinder (disk D) L → Cylinder (disk D) R → twist L = twist R → Linked (disk D) L R) ∧
+      ∀ (z : ℤ), ∃ L, Cylinder (disk D) L ∧ twist L = z) ↔
+    NontrivialBase (disk D)
+Torque.failureScope {D : List Site} (nd : D.Nodup) (bal : Torque.Balanced D) (conn : Connected (disk D))
+  (nt : NontrivialBase (disk D)) (solid : Solid D) :
+  ¬Complete nd ↔
+    (∃ p, src p ∈ D ∧ dst p ∈ D ∧ ¬Connected (disk (remainder D p))) ∧
+      ∃ L R,
+        Cylinder (disk D) L ∧
+          Cylinder (disk D) R ∧
+            L.length = heightTest D ∧ R.length = heightTest D ∧ twist L = twist R ∧ ¬Linked (disk D) L R
+'Torque.Mask.cylinderResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.noNeckIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.noNeckPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.failureScope' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torque.Mask.HeavyWindow : List Site → Site → Prop :=
+fun D a =>
+  ∀ (p : Hop),
+    src p ∈ nine a →
+      dst p ∈ nine a → ∃ x ∈ nine a, ¬hit p x ∧ (List.filter color D).length ≤ (componentOff D p x).length
+Torque.Mask.looseGood {D : List Site} {a : Site} {s : Bits} (nd : D.Nodup) (cn : Connected (disk D))
+  (bal : Torque.Balanced D) (w : WindowAt D a) (u : Reach (disk D) s) (d : PairMoves.occupied 2 7 a s) :
+  Mask.Ready (detector (disk D)) s a
+Torque.Mask.heavyLaw {D : List Site} {a : Site} (nd : D.Nodup) (cn : Connected (disk D)) (bal : Torque.Balanced D)
+  (w : WindowAt D a) (hw : Mask.HeavyWindow D a) : Mask.LocalLaw D a (Mask.value (detector (disk D)))
+Torque.Mask.LocalLaw.cross {D : List Site} {a : Site} {s : Bits} {e : Hop} {L : Bits → Site → Motion (disk D)}
+  (u : Mask.LocalLaw D a L) (a1 : WindowAt D a) (h : Reach (disk D) s) (v : live (disk D) s e)
+  (b : Mixed (disk (nine a)) s) (d : Mixed (disk (nine a)) (step s e)) :
+  Core.Carries (detector (disk D) s e) (L s a) (L (step s e) a)
+Torque.Mask.Chain.agree {D : List Site} {a b : Site} {s : Bits} (path : Mask.Chain D b a) (nd : D.Nodup)
+  (cn : Connected (disk D)) (bal : Torque.Balanced D) (hs : Reach (disk D) s) (k : PairMoves.active a b s) :
+  Mask.value (detector (disk D)) s a = Mask.value (detector (disk D)) s b
+'Torque.Mask.looseGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.heavyLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.LocalLaw.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.Chain.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Torque.Mask.ClusterData (D : List Site) (a : Site) : Type
+number of parameters: 2
+fields:
+  Torque.Mask.ClusterData.root : Mask.MainWindow D a
+  Torque.Mask.ClusterData.covered : Mask.CoveredEdges D a
+  Torque.Mask.ClusterData.tag : Site → Site
+  Torque.Mask.ClusterData.labels : Outer.Labels (disk D) (Mask.cluster D a) self.tag
+  Torque.Mask.ClusterData.bound : Outer.Bounded D (Mask.cluster D a) self.tag
+constructor:
+  Torque.Mask.ClusterData.mk {D : List Site} {a : Site} (root : Mask.MainWindow D a) (covered : Mask.CoveredEdges D a)
+    (tag : Site → Site) (labels : Outer.Labels (disk D) (Mask.cluster D a) tag)
+    (bound : Outer.Bounded D (Mask.cluster D a) tag) : Mask.ClusterData D a
+def Torque.Outer.Bounded : {I : Type} → List Site → Board → (Site → I) → Prop :=
+fun {I} D K tag =>
+  ∀ (i : I), ∃ p, Outer.LargeSide D K p ∧ ∀ (x : Site), K x → Outer.AccessGate (disk D) K tag i x → hit p x
+def Torque.Mask.CoversFaces : List Site → Site → Prop :=
+fun D a =>
+  ∀ {q r t p : Hop},
+    Box q r t p →
+      src q ∈ D →
+        dst q ∈ D →
+          src t ∈ D →
+            dst t ∈ D → ∃ v, Mask.Chain D a v ∧ src q ∈ nine v ∧ dst q ∈ nine v ∧ src t ∈ nine v ∧ dst t ∈ nine v
+Torque.Mask.ClusterData.criterion {D : List Site} {a : Site} (x : Mask.ClusterData D a) (nd : D.Nodup)
+  (cn : Connected (disk D)) (bal : Torque.Balanced D) (solid : Solid D) (nt : NontrivialBase (disk D))
+  (c : Mask.CoversFaces D a) : Complete nd ↔ ¬Obstructed D
+'Torque.Mask.ClusterData.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive Torque.Patch.RimSpan : List Site → Patch.Faces → Site → Site → Site → Site → Prop
+number of parameters: 2
+constructors:
+Torque.Patch.RimSpan.here : ∀ {D : List Site} {base : Patch.Faces} {x y z w : Site},
+  base x y z w → Patch.RimSpan D base x y z w
+Torque.Patch.RimSpan.turn : ∀ {D : List Site} {base : Patch.Faces} {x y z w : Site},
+  Patch.Ring (disk D) x y z w → Patch.RimSpan D base y z w x → Patch.RimSpan D base x y z w
+Torque.Patch.RimSpan.across : ∀ {D : List Site} {base : Patch.Faces} {E : Patch.Frame (disk D) 6} {L : List Site},
+  Patch.Embeds E Patch.grid →
+    Patch.Ring (disk D) (E.pt 1) (E.pt 4) (E.pt 3) (E.pt 0) →
+      Patch.Reserve D E L →
+        Patch.RimSpan D base (E.pt 5) (E.pt 4) (E.pt 1) (E.pt 2) →
+          Patch.RimSpan D base (E.pt 1) (E.pt 4) (E.pt 3) (E.pt 0)
+structure Torque.Patch.Reserve (D : List Site) (E : Patch.Frame (disk D) 6) (L : List Site) : Prop
+number of parameters: 3
+fields:
+  Torque.Patch.Reserve.zone : PairMoves.Zone (disk D) L
+  Torque.Patch.Reserve.size : (List.filter color D).length ≤ L.length
+  Torque.Patch.Reserve.a : E.pt 1 ∉ L
+  Torque.Patch.Reserve.b : E.pt 4 ∉ L
+  Torque.Patch.Reserve.c : E.pt 3 ∉ L
+  Torque.Patch.Reserve.d : E.pt 0 ∉ L
+  Torque.Patch.Reserve.l : E.pt 5 ∈ L
+  Torque.Patch.Reserve.r : E.pt 2 ∈ L
+constructor:
+  Torque.Patch.Reserve.mk {D : List Site} {E : Patch.Frame (disk D) 6} {L : List Site}
+    (zone : PairMoves.Zone (disk D) L) (size : (List.filter color D).length ≤ L.length) (a : E.pt 1 ∉ L)
+    (b : E.pt 4 ∉ L) (c : E.pt 3 ∉ L) (d : E.pt 0 ∉ L) (l : E.pt 5 ∈ L) (r : E.pt 2 ∈ L) : Patch.Reserve D E L
+def Torque.Patch.Exhausts : List Site → Patch.Faces → Prop :=
+fun D base =>
+  ∀ {q r t p : Hop},
+    Box q r t p →
+      src q ∈ D →
+        dst q ∈ D →
+          src t ∈ D →
+            dst t ∈ D →
+              Patch.RimSpan D base (src q) (src t) (dst t) (dst q) ∧
+                Patch.RimSpan D base (dst q) (dst t) (src t) (src q)
+def Torque.Mask.Home : List Site → Site → Patch.Faces :=
+fun D a x y z w =>
+  ∃ v,
+    Mask.Chain D a v ∧
+      x ∈ nine v ∧ y ∈ nine v ∧ z ∈ nine v ∧ w ∈ nine v ∧ (Mask.positive v x y z w ∨ Mask.positive v x w z y)
+Torque.Mask.clusterPhysical {D : List Site} {a : Site} (c : Mask.ClusterData D a) (nd : D.Nodup)
+  (cn : Connected (disk D)) (bal : Torque.Balanced D) (solid : Solid D) (nt : NontrivialBase (disk D))
+  (h : Patch.Exhausts D (Mask.Home D a)) :
+  ((∀ (L R : List (List Hop)), Cylinder (disk D) L → Cylinder (disk D) R → twist L = twist R → Linked (disk D) L R) ∧
+      ∀ (z : ℤ), ∃ L, Cylinder (disk D) L ∧ twist L = z) ↔
+    ¬Obstructed D
+'Torque.Mask.clusterPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torque.Star.Physical : List Site → Prop :=
+fun D =>
+  (∀ (L R : List (List Hop)), Cylinder (disk D) L → Cylinder (disk D) R → twist L = twist R → Linked (disk D) L R) ∧
+    ∀ (z : ℤ), ∃ L, Cylinder (disk D) L ∧ twist L = z
+def Torque.Star.Buffer : {B : Board} → (S : Star.Shape) → Patch.Frame B S.n → Prop :=
+fun {B} S E =>
+  ∀ (p : Hop),
+    B (src p) →
+      B (dst p) →
+        ¬(src p ∈ Star.sites E ∧ dst p ∈ Star.sites E) →
+          ∃ L,
+            (∀ (v : Site), v ∈ L ↔ v ∈ Star.sites E ∧ ¬hit p v) ∧
+              L.Nodup ∧
+                Connected (disk L) ∧
+                  5 ≤ L.length ∧
+                    ∃ x y z w, Star.Face S E x y z w ∧ Patch.Ring B x y z w ∧ [x, y, z, w].Nodup ∧ [x, y, z, w] ⊆ L
+structure Torque.Star.LayoutData (D : List Site) (S : Star.Shape) (Z : Patch.Frame (disk D) S.n) (L : List Site) : Type
+number of parameters: 4
+fields:
+  Torque.Star.LayoutData.perm : D.Perm (Star.sites Z ++ L)
+  Torque.Star.LayoutData.induced : Star.Induced S Z
+  Torque.Star.LayoutData.off : Star.Buffer S Z
+  Torque.Star.LayoutData.rich : Outer.rich (disk (Star.sites Z))
+  Torque.Star.LayoutData.tag : Site → Site
+  Torque.Star.LayoutData.labels : Outer.Labels (disk D) (disk (Star.sites Z)) self.tag
+  Torque.Star.LayoutData.bound : Outer.Bounded D (disk (Star.sites Z)) self.tag
+  Torque.Star.LayoutData.cover : Patch.Exhausts D (Star.Home S Z)
+constructor:
+  Torque.Star.LayoutData.mk {D : List Site} {S : Star.Shape} {Z : Patch.Frame (disk D) S.n} {L : List Site}
+    (perm : D.Perm (Star.sites Z ++ L)) (induced : Star.Induced S Z) (off : Star.Buffer S Z)
+    (rich : Outer.rich (disk (Star.sites Z))) (tag : Site → Site)
+    (labels : Outer.Labels (disk D) (disk (Star.sites Z)) tag) (bound : Outer.Bounded D (disk (Star.sites Z)) tag)
+    (cover : Patch.Exhausts D (Star.Home S Z)) : Star.LayoutData D S Z L
+def Torque.Star.Capacity : {B : Board} → {n : ℕ} → Patch.Frame B n → List Site → ℕ → ℕ → ((ℕ → Prop) → Prop) → Prop :=
+fun {B} {n} E L H k good =>
+  ∀ (U : List Site), U.Nodup → U ⊆ L → U.length + k = H → good fun i => ∃ x ∈ U, Star.contact E x i
+structure Torque.Star.Tests9 {B : Board} (E : Patch.Frame B Star.S9.n) (L : List Site) (H : ℕ) : Prop
+number of parameters: 4
+fields:
+  Torque.Star.Tests9.embed : Patch.Embeds E Star.S9.edges
+  Torque.Star.Tests9.ext : Star.Exterior E L
+  Torque.Star.Tests9.c1 : Star.Capacity E L H 1 Star.ready9_1
+  Torque.Star.Tests9.c2 : Star.Capacity E L H 2 Star.ready9_2
+  Torque.Star.Tests9.c3 : Star.Capacity E L H 3 Star.ready9_3
+  Torque.Star.Tests9.left : Star.Separate E 1 6
+  Torque.Star.Tests9.right : Star.Separate E 4 6
+constructor:
+  Torque.Star.Tests9.mk {B : Board} {E : Patch.Frame B Star.S9.n} {L : List Site} {H : ℕ}
+    (embed : Patch.Embeds E Star.S9.edges) (ext : Star.Exterior E L) (c1 : Star.Capacity E L H 1 Star.ready9_1)
+    (c2 : Star.Capacity E L H 2 Star.ready9_2) (c3 : Star.Capacity E L H 3 Star.ready9_3) (left : Star.Separate E 1 6)
+    (right : Star.Separate E 4 6) : Star.Tests9 E L H
+structure Torque.Star.Tests10 {B : Board} (E : Patch.Frame B Star.S10.n) (L : List Site) (H : ℕ) : Prop
+number of parameters: 4
+fields:
+  Torque.Star.Tests10.embed : Patch.Embeds E Star.S10.edges
+  Torque.Star.Tests10.ext : Star.Exterior E L
+  Torque.Star.Tests10.c1 : Star.Capacity E L H 1 Star.ready10_1
+  Torque.Star.Tests10.c2 : Star.Capacity E L H 2 Star.ready10_2
+  Torque.Star.Tests10.c3 : Star.Capacity E L H 3 Star.ready10_3
+constructor:
+  Torque.Star.Tests10.mk {B : Board} {E : Patch.Frame B Star.S10.n} {L : List Site} {H : ℕ}
+    (embed : Patch.Embeds E Star.S10.edges) (ext : Star.Exterior E L) (c1 : Star.Capacity E L H 1 Star.ready10_1)
+    (c2 : Star.Capacity E L H 2 Star.ready10_2) (c3 : Star.Capacity E L H 3 Star.ready10_3) : Star.Tests10 E L H
+structure Torque.Star.Tests12 {B : Board} (E : Patch.Frame B Star.S12.n) (L : List Site) (H : ℕ) : Prop
+number of parameters: 4
+fields:
+  Torque.Star.Tests12.embed : Patch.Embeds E Star.S12.edges
+  Torque.Star.Tests12.ext : Star.Exterior E L
+  Torque.Star.Tests12.c1 : Star.Capacity E L H 1 Star.ready12_1
+  Torque.Star.Tests12.c2 : Star.Capacity E L H 2 Star.ready12_2
+  Torque.Star.Tests12.c3 : Star.Capacity E L H 3 Star.ready12_3
+constructor:
+  Torque.Star.Tests12.mk {B : Board} {E : Patch.Frame B Star.S12.n} {L : List Site} {H : ℕ}
+    (embed : Patch.Embeds E Star.S12.edges) (ext : Star.Exterior E L) (c1 : Star.Capacity E L H 1 Star.ready12_1)
+    (c2 : Star.Capacity E L H 2 Star.ready12_2) (c3 : Star.Capacity E L H 3 Star.ready12_3) : Star.Tests12 E L H
+inductive Torque.Star.Witness : List Site → Prop
+number of parameters: 1
+constructors:
+Torque.Star.Witness.tail : ∀ {D : List Site} {Z : Patch.Frame (disk D) Star.S9.n} {L : List Site}
+  (a : Star.LayoutData D Star.S9 Z L), Star.Tests9 Z L (List.filter color D).length → Star.Witness D
+Torque.Star.Witness.three : ∀ {D : List Site} {Z : Patch.Frame (disk D) Star.S10.n} {L : List Site}
+  (a : Star.LayoutData D Star.S10 Z L), Star.Tests10 Z L (List.filter color D).length → Star.Witness D
+Torque.Star.Witness.four : ∀ {D : List Site} {Z : Patch.Frame (disk D) Star.S12.n} {L : List Site}
+  (a : Star.LayoutData D Star.S12 Z L), Star.Tests12 Z L (List.filter color D).length → Star.Witness D
+def Torque.Star.Covered : List Site → Prop :=
+fun D =>
+  ¬NontrivialBase (disk D) ∨
+    Obstructed D ∨ NoNeck D ∨ Star.Witness D ∨ ∃ a, Nonempty (Mask.ClusterData D a) ∧ Patch.Exhausts D (Mask.Home D a)
+Torque.Star.starPhysical {D : List Site} (h : Star.Witness D) (nd : D.Nodup) (cn : Connected (disk D))
+  (bal : Torque.Balanced D) (solid : Solid D) (nt : NontrivialBase (disk D)) : Star.Physical D ↔ ¬Obstructed D
+'Torque.Star.starPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torque.Star.coveredPhysical {D : List Site} (nd : D.Nodup) (inh : ∃ v, v ∈ D) (cn : Connected (disk D))
+  (bal : Torque.Balanced D) (solid : Solid D) (h : Star.Covered D) :
+  Star.Physical D ↔ NontrivialBase (disk D) ∧ ¬Obstructed D
+'Torque.Star.coveredPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Torque.Spine.Half (D : List Site) (p : Hop) (x : Site) : Prop
+number of parameters: 3
+fields:
+  Torque.Spine.Half.a : src p ∈ D
+  Torque.Spine.Half.b : dst p ∈ D
+  Torque.Spine.Half.side : Entry D p x
+  Torque.Spine.Half.big : (List.filter color D).length ≤ (componentOff D p x).length
+constructor:
+  Torque.Spine.Half.mk {D : List Site} {p : Hop} {x : Site} (a : src p ∈ D) (b : dst p ∈ D) (side : Entry D p x)
+    (big : (List.filter color D).length ≤ (componentOff D p x).length) : Spine.Half D p x
+def Torque.Spine.Centre : List Site → Site → Prop :=
+fun D f => Full D f ∧ ∀ (p : Hop) (x : Site), Spine.Half D p x → Spine.Meets D p x f
+def Torque.Spine.Single : List Site → Site → Prop :=
+fun D a => Spine.Centre D a ∧ ∀ (b : Site), Spine.Centre D b → b = a
+def Torque.Spine.Several : List Site → Prop :=
+fun D => ∃ a b, Spine.Centre D a ∧ Spine.Centre D b ∧ a ≠ b
+Torque.Spine.severalPhysical {D : List Site} (d : Prune.Passed D) (cn : Connected (disk D))
+  (nt : NontrivialBase (disk D)) (h : Spine.Several D) : Star.Physical D
+'Torque.Spine.severalPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torque.Spine.remaining {D : List Site} (d : Prune.Passed D) (cn : Connected (disk D)) (nt : NontrivialBase (disk D))
+  (bad : ¬Star.Physical D) : ∃ a, Spine.Single D a ∧ ¬Star.Witness D
+'Torque.Spine.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torque.Spine.Chart.Parallel : {D : List Site} → {a : Site} → Spine.Chart D a → Prop :=
+fun {D} {a} c => ¬c.East ∧ ¬c.West
+def Torque.Spine.Chart.Elbow : {D : List Site} → {a : Site} → Spine.Chart D a → Prop :=
+fun {D} {a} c => c.Down ∧ c.East ∧ ¬c.Up ∧ ¬c.West ∧ ¬c.Present (-1, 1) ∧ ¬c.Present (0, 2)
+Torque.Spine.finalCases {D : List Site} (d : Prune.Passed D) (cn : Connected (disk D)) (nt : NontrivialBase (disk D))
+  (bad : ¬Star.Physical D) : ∃ a, Spine.Single D a ∧ ∃ c, c.Parallel ∨ c.Elbow
+'Torque.Spine.finalCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive Torque.Obstructed : List Site → Prop
+number of parameters: 1
+constructors:
+Torque.Obstructed.fork : ∀ {D : List Site} {o : Site}, ThreeComponents D o → Obstructed D
+Torque.Obstructed.neck : ∀ {D : List Site} {q : Hop}, NeckFailure D q → Obstructed D
+Torque.Obstructed.twin : ∀ {D : List Site} {e f r t p : Hop} {A C : List Site},
+  Box e r t p →
+    OuterSplit D A C e t →
+      Side (disk D) e A →
+        Side (disk D) f C →
+          Paired D A C e f →
+            A.length + 2 = (List.filter color D).length →
+              C.length + 2 = (List.filter color D).length → 2 ≤ C.length → Obstructed D
+def Torque.ThreeComponents : List Site → Site → Prop :=
+fun D o =>
+  o ∈ D ∧
+    ∃ x ∈ D,
+      ∃ y ∈ D, ∃ z ∈ D, x ≠ o ∧ y ≠ o ∧ z ≠ o ∧ ¬Torque.Joined D o x y ∧ ¬Torque.Joined D o y z ∧ ¬Torque.Joined D o z x
+def Torque.NeckFailure : List Site → Hop → Prop :=
+fun D q =>
+  src q ∈ D ∧
+    dst q ∈ D ∧
+      (∃ x, Entry D q x) ∧ ∀ (x : Site), Entry D q x → (componentOff D q x).length < (List.filter color D).length
+def Torque.Paired : List Site → List Site → List Site → Hop → Hop → Prop :=
+fun D A C e f =>
+  ∀ (p q u v : Hop),
+    src p ∈ D →
+      dst p ∈ D →
+        src q ∈ D →
+          dst q ∈ D →
+            apart p q →
+              rewired p q u v →
+                Silent A e p q u v ∧ Silent C f p q u v ∨ Middle D A C p q ∧ curl e p q u v + curl f p q u v = 0
+def Torque.OuterSplit : List Site → List Site → List Site → Hop → Hop → Prop :=
+fun D A C e t => D.Perm (src e :: dst e :: src t :: dst t :: (A ++ C))
+structure Torque.Side (B : Board) (e : Hop) (A : List Site) : Prop
+number of parameters: 3
+fields:
+  Torque.Side.off : ∀ x ∈ A, ¬hit e x
+  Torque.Side.closed : ∀ (q : Hop), B (src q) → B (dst q) → apart e q → (src q ∈ A ↔ dst q ∈ A)
+constructor:
+  Torque.Side.mk {B : Board} {e : Hop} {A : List Site} (off : ∀ x ∈ A, ¬hit e x)
+    (closed : ∀ (q : Hop), B (src q) → B (dst q) → apart e q → (src q ∈ A ↔ dst q ∈ A)) : Side B e A
+Torque.twinLocal {D A C : List Site} {e f r t p : Hop} (nd : D.Nodup) (b : Box e r t p) (sp : OuterSplit D A C e t)
+  (m : Paired D A C e f) : Uses f e ∨ Uses f (rev t) ∨ Uses f r ∨ Uses f p
+Torque.classification {D : List Site} (nd : D.Nodup) (inh : ∃ x, x ∈ D) (bal : Torque.Balanced D)
+  (cn : Connected (disk D)) (solid : Solid D) :
+  Function.Bijective ⇑(twistHom nd) ↔ NontrivialBase (disk D) ∧ ¬Obstructed D
+Torque.classificationPhysical {D : List Site} (nd : D.Nodup) (inh : ∃ x, x ∈ D) (bal : Torque.Balanced D)
+  (cn : Connected (disk D)) (solid : Solid D) :
+  ((∀ (L R : List (List Hop)), Cylinder (disk D) L → Cylinder (disk D) R → twist L = twist R → Linked (disk D) L R) ∧
+      ∀ (z : ℤ), ∃ L, Cylinder (disk D) L ∧ twist L = z) ↔
+    NontrivialBase (disk D) ∧ ¬Obstructed D
+Torque.classificationEqual {D : List Site} (nd : D.Nodup) (bal : Torque.Balanced D) (cn : Connected (disk D))
+  (solid : Solid D) (nt : NontrivialBase (disk D)) :
+  (∀ (L R : List (List Hop)),
+      Cylinder (disk D) L → Cylinder (disk D) R → L.length = R.length → twist L = twist R → Linked (disk D) L R) ↔
+    ¬Obstructed D
+'Torque.twinLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.classificationPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.classificationEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torque.Tiled : Board → Levels → Prop :=
+fun B L => matchings B true L ∧ fill B noneV L noneV
+def Torque.AfterPadding : Board → Levels → Levels → Prop :=
+fun B L R => Padded B color true (go color (List.flatten L)) (finish true L) L R
+def Torque.quarters : List (List Hop) → ℤ :=
+fun L => score L.flatten.reverse
+def Torque.score : List Hop → ℤ :=
+fun x => List.brecOn x score._f
+def Torque.det : Hop → Hop → ℤ :=
+fun p q => if common p q then dx p.d * dy q.d - dy p.d * dx q.d else 0
+def Torque.plug : Bool → Bits → Bits :=
+fun b s v => decide (color v = b) ^^ s v
+def Torque.fitted : Board → List Hop → Bits → Bits → Prop :=
+fun B l p q => ∀ (v : Site), B v → (used l v → p v = false ∧ q v = false) ∧ (¬used l v → q v = !p v)
+inductive Torque.TileStep : Levels → Levels → Prop
+number of parameters: 0
+constructors:
+Torque.TileStep.order : ∀ {l r : List Hop}, l.Perm r → TileStep [l] [r]
+Torque.TileStep.plane : ∀ {p q u v : Hop} {l : List Hop}, rewired p q u v → TileStep [p :: q :: l] [u :: v :: l]
+Torque.TileStep.upright : ∀ {l r : List Hop} (p : Hop), TileStep [l ++ [p], rev p :: r] [l, r]
+inductive Torque.Fixed : Board → Bits → Bool → Bits → Bool → Levels → Levels → Prop
+number of parameters: 1
+constructors:
+Torque.Fixed.basic : ∀ {B : Board} {s : Bits} {b : Bool} {t : Bits} {c : Bool} {L R : Levels},
+  Run B s b t c L → Run B s b t c R → TileStep L R → Fixed B s b t c L R
+Torque.Fixed.stay : ∀ {B : Board} {s : Bits} {b : Bool} {t : Bits} {c : Bool} {L : Levels},
+  Run B s b t c L → Fixed B s b t c L L
+Torque.Fixed.symm : ∀ {B : Board} {s : Bits} {b : Bool} {t : Bits} {c : Bool} {L R : Levels},
+  Fixed B s b t c L R → Fixed B s b t c R L
+Torque.Fixed.trans : ∀ {B : Board} {s : Bits} {b : Bool} {t : Bits} {c : Bool} {L R U : Levels},
+  Fixed B s b t c L R → Fixed B s b t c R U → Fixed B s b t c L U
+Torque.Fixed.app : ∀ {B : Board} {s : Bits} {b : Bool} {t : Bits} {c : Bool} {u : Bits} {d : Bool} {L R M N : Levels},
+  Fixed B s b t c L R → Fixed B t c u d M N → Fixed B s b u d (L ++ M) (R ++ N)
+def Torque.layer : Board → Bool → List Hop → Prop :=
+fun B b l => List.Pairwise apart l ∧ ∀ p ∈ l, B (src p) ∧ B (dst p) ∧ color (src p) = b
+Torque.allHeights {D : List Site} (nd : D.Nodup) (bal : Torque.Balanced D) (cn : Connected (disk D)) (solid : Solid D)
+  (nt : NontrivialBase (disk D)) :
+  (∀ (L R : Levels),
+      Tiled (disk D) L →
+        Tiled (disk D) R → List.length L = List.length R → (quarters L = quarters R ↔ AfterPadding (disk D) L R)) ↔
+    ¬Obstructed D
+Torque.noNeckEveryHeight {D : List Site} {L R : Levels} (nd : D.Nodup) (bal : Torque.Balanced D)
+  (cn : Connected (disk D)) (solid : Solid D) (nt : NontrivialBase (disk D)) (nn : NoNeck D) (h : Tiled (disk D) L)
+  (k : Tiled (disk D) R) (m : List.length L = List.length R) : quarters L = quarters R ↔ AfterPadding (disk D) L R
+'Torque.allHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.noNeckEveryHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torque.Geometry.tile : Site → Set Geometry.Plane :=
+fun s => Set.Icc (↑s.1) (↑s.1 + 1) ×ˢ Set.Icc (↑s.2) (↑s.2 + 1)
+def Torque.Geometry.region : List Site → Set Geometry.Plane :=
+fun D => ⋃ s ∈ D, Geometry.tile s
+def Torque.Geometry.Disk : List Site → Prop :=
+fun D => Nonempty (Geometry.Ball ≃ₜ ↑(Geometry.region D))
+@[reducible] def Torque.Geometry.Ball : Type :=
+↑(Metric.closedBall 0 1)
+Torque.Geometry.occupied {D : List Site} (h : Geometry.Disk D) : Connected (disk D)
+Torque.Geometry.missing {D : List Site} (h : Geometry.Disk D) : Solid D
+Torque.Geometry.diskClassification {D : List Site} (nd : D.Nodup) (h : Geometry.Disk D) (bal : Torque.Balanced D) :
+  Function.Bijective ⇑(twistHom nd) ↔ NontrivialBase (disk D) ∧ ¬Obstructed D
+Torque.Geometry.diskPhysical {D : List Site} (nd : D.Nodup) (h : Geometry.Disk D) (bal : Torque.Balanced D) :
+  ((∀ (L R : List (List Hop)), Cylinder (disk D) L → Cylinder (disk D) R → twist L = twist R → Linked (disk D) L R) ∧
+      ∀ (z : ℤ), ∃ L, Cylinder (disk D) L ∧ twist L = z) ↔
+    NontrivialBase (disk D) ∧ ¬Obstructed D
+Torque.Geometry.diskAllHeights {D : List Site} (nd : D.Nodup) (h : Geometry.Disk D) (bal : Torque.Balanced D)
+  (nt : NontrivialBase (disk D)) :
+  (∀ (L R : Levels),
+      Tiled (disk D) L →
+        Tiled (disk D) R → List.length L = List.length R → (quarters L = quarters R ↔ AfterPadding (disk D) L R)) ↔
+    ¬Obstructed D
+Torque.Geometry.diskNoNeck {D : List Site} (nd : D.Nodup) (h : Geometry.Disk D) (bal : Torque.Balanced D)
+  (nn : NoNeck D) : Function.Bijective ⇑(twistHom nd) ↔ NontrivialBase (disk D)
+Torque.Geometry.diskNoNeckHeight {D : List Site} (nd : D.Nodup) (h : Geometry.Disk D) (bal : Torque.Balanced D)
+  (nt : NontrivialBase (disk D)) (nn : NoNeck D) {L R : Levels} (i : Tiled (disk D) L) (j : Tiled (disk D) R)
+  (m : List.length L = List.length R) : quarters L = quarters R ↔ AfterPadding (disk D) L R
+'Torque.Geometry.diskClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.diskPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.diskAllHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.diskNoNeck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Geometry.diskNoNeckHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 296 project modules over 20 direct external imports
+Kernel replay passed for 26006 declarations.

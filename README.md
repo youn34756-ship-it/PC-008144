@@ -2,15 +2,14 @@
 
 For a balanced disk of grid squares, the even domino group maps isomorphically to the integers by twist exactly when there is a site of degree at least three and three finite graph obstructions are absent. The tests concern a vertex, the visible components at an edge, and a two-edge partition around a face. In particular **every nontrivial disk remaining edge-connected after deletion of any adjacent pair is regular**.
 
-This is a proposed full solution for [Physics Commons PC-8144](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8144), submitted for expert review. The package supplies no checking program. All verification results here are local.
+This is a proposed full solution for [Physics Commons PC-8144](https://openrsi.foundation/openrsi-physics/#commons/p/PC-8144), prepared for expert review. The package supplies no checking program. All verification results here are local.
 
 ## Reading the proof
 
 1. [Statement, finite algorithm and proof](submission/Proof.md) with [detailed arguments](Details.md). The proof converts padded flips to particle paths, proves a generation lemma without assuming commutativity, and transports a common turn value from the central faces. The obstruction tests prove the opposite implication.
 2. [PC8144.lean](submission/PC8144.lean) contains `Torque.classification`, `classificationPhysical` and `classificationEqual`. The predicates are defined in [Negative](submission/Negative.lean). [SpineEnd](submission/SpineEnd.lean) discharges the last geometric cases. The final equivalence has no window-cover, Hamiltonicity, tileability or no-cut assumption.
 3. [AllHeights.lean](submission/AllHeights.lean) covers equal-height comparisons using the unscaled determinant sum, including odd heights. [DiskScope](submission/DiskScope.lean) contains the direct no-cut specialization. [Bridge](submission/Bridge.lean) and [Generators](submission/Generators.lean) give the connection to the physical group.
-4. The formal inputs are finite grid lists with connected occupied and missing sites. The implication from a topological disk and the dictionary for interpreting the physical objects are written in §2. The proof does not bound the padding required.
-5. [Verification output](check_output.txt), [work log](log.md) and [selected technical trajectory](trace/tools.jsonl).
+4. [TopologicalDisk.lean](submission/TopologicalDisk.lean) proves the same statements directly from a homeomorphism with the closed unit disk. [The topological argument](Topology.md) derives both connectivity properties. The physical conventions are described in §2. The proof does not bound the padding required.
 
 ## Reproduce with Lean
 
@@ -23,7 +22,7 @@ Alternatively, with the indicated Lean executable on PATH and Mathlib and its bu
 
     export LEAN_PATH="$MATHLIB/.lake/build/lib/lean:$(printf '%s:' "$MATHLIB"/.lake/packages/*/.lake/build/lib/lean)"
 
-The script builds the 289 project modules in a fresh temporary directory in [dependency order](modules.txt). It then prints [definitions, theorem signatures and axiom dependencies](ScopeAudit.lean) and runs [kernel replay](RecheckAll.lean) over the imported Mathlib environment. The replay utility uses Lean's metaprogramming API and is separate from the proof imports. All finite calculations needed for the proof are checked within the supplied Lean source. No generator or Python result is trusted. The larger files can take several minutes each. Use a machine with ample RAM and temporary storage. The build directory remains in the system temporary area for inspection.
+The script builds the 296 project modules in a fresh temporary directory in [dependency order](modules.txt). It then prints [definitions, theorem signatures and axiom dependencies](ScopeAudit.lean) and runs [kernel replay](RecheckAll.lean) over the imported Mathlib environment. The replay utility uses Lean's metaprogramming API and is separate from the proof imports. All finite calculations needed for the proof are checked within the supplied Lean source. No generator or Python result is trusted. The larger files can take several minutes each. Use a machine with ample RAM and temporary storage. The build directory remains in the system temporary area for inspection.
 
 ## Try the classifier
 

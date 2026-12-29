@@ -1,3 +1,4 @@
+import TopologicalDisk
 import AllHeights
 import PC8144
 import SpineCases
@@ -94,3 +95,19 @@ open Torque
 #check Torque.noNeckEveryHeight
 #print axioms Torque.allHeights
 #print axioms Torque.noNeckEveryHeight
+#print Torque.Geometry.tile
+#print Torque.Geometry.region
+#print Torque.Geometry.Disk
+#print Torque.Geometry.Ball
+#check Torque.Geometry.occupied
+#check Torque.Geometry.missing
+#check Torque.Geometry.diskClassification
+#check Torque.Geometry.diskPhysical
+#check Torque.Geometry.diskAllHeights
+#check Torque.Geometry.diskNoNeck
+#check Torque.Geometry.diskNoNeckHeight
+#print axioms Torque.Geometry.diskClassification
+#print axioms Torque.Geometry.diskPhysical
+#print axioms Torque.Geometry.diskAllHeights
+#print axioms Torque.Geometry.diskNoNeck
+#print axioms Torque.Geometry.diskNoNeckHeight
