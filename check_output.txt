@@ -1,0 +1,1168 @@
+PC-8144 | Local Lean verification, 29 December 2026 UTC
+Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679
+No official checker. This transcript groups the fresh build by worker.
+See log.md and verify.sh. Temporary build paths omitted.
+
+--- Through StarLayers10 ---
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Token
+Patch2
+'Window.patch2' depends on axioms: [propext]
+Patch3
+'Window.patch3' depends on axioms: [propext]
+Patch4
+'Window.patch4' depends on axioms: [propext]
+Slide
+'Window.withSpectator' depends on axioms: [propext, Quot.sound]
+Transport
+Rectangle
+'Window.across' depends on axioms: [propext]
+'Window.acrossHoles' depends on axioms: [propext]
+Twist
+'Torque.turnTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.holeTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.horizontalFlip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.verticalFlip' depends on axioms: [propext, Quot.sound]
+'Torque.disjoint' depends on axioms: [propext, Quot.sound]
+Flow
+Stack
+'Torque.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.turnAtOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.turnAtThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Plugs
+'Torque.compatible' depends on axioms: [propext, Quot.sound]
+Cylinder
+'Torque.evenCylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Floors
+'Torque.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Labels
+'Torque.FloorLaws.flatten' depends on axioms: [propext, Quot.sound]
+'Torque.FloorLaws.commute' depends on axioms: [propext, Quot.sound]
+'Torque.FloorLaws.matching' depends on axioms: [propext, Quot.sound]
+Back
+'Torque.TokenLaws.toFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.TokenLaws.reorder' depends on axioms: [propext, Quot.sound]
+'Torque.TokenLaws.erase' depends on axioms: [propext, Quot.sound]
+Comparison
+'Torque.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.realizesAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+StackCylinder
+'Torque.stackCylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trees
+'Window.tree4OK' does not depend on any axioms
+Gauge
+'Window.normalize' depends on axioms: [propext, Quot.sound]
+Local
+'Window.two' depends on axioms: [propext, Quot.sound]
+'Window.three' depends on axioms: [propext, Quot.sound]
+'Window.four' depends on axioms: [propext, Quot.sound]
+Borrow
+Glue
+'Core.oneParticle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Field
+'Torque.fieldLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Parity
+'Torque.integralTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.twistStack' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquareField
+Law
+'Torque.agreeTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Routes
+'Torque.Change.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Universal
+'Torque.floorCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Runs
+Delay
+'Torque.Fixed.crossPad' depends on axioms: [propext, Quot.sound]
+'Torque.Padded.app' depends on axioms: [propext, Quot.sound]
+Normal
+'Torque.normalized' depends on axioms: [propext, Quot.sound]
+Realize
+'Torque.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge
+'Torque.isoLoops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.ontoLoops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.elementStack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Generators
+'Torque.physicalTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.edgeTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tripod
+Exchange
+Unit
+'Torque.unitLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.ontoTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Relocate
+'Torque.relocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Diameter
+'Torque.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+ShortLoops
+'Torque.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Length
+'Torque.fixedRepresentative' depends on axioms: [propext, Classical.choice, Quot.sound]
+OneHeight
+'Torque.oneHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passage
+'Torque.jumpConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+Leaf
+'Torque.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rim
+'Torque.diagonalStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+Border
+'Torque.fourthSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+Assembly
+'Torque.Assembly.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Residual
+'Torque.Assembly.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.residual_zero' depends on axioms: [propext]
+RimTest
+'Torque.Assembly.rimTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.center_of_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sections
+'Torque.Assembly.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.sameSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Atlas
+'Torque.Atlas.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Interior
+'Torque.canMove' depends on axioms: [propext, Quot.sound]
+Panels
+'Torque.Panels.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+RankTwo
+'Torque.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Gate
+'Torque.Gate.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sides
+'Torque.neckGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Place
+'Torque.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+MarkedTurns
+'Torque.incurred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.avoided' depends on axioms: [propext, Classical.choice, Quot.sound]
+Neck
+'Torque.Narrow.witnessAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Incidence
+'Torque.Entry.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+OffEdge
+'Torque.rimCover' depends on axioms: [propext, Quot.sound]
+NeckTest
+'Torque.neckObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bags
+'Torque.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Twin
+'Torque.twinLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+FaceFill
+'Torque.prepareOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoEdges
+'Torque.twinObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+CutFlow
+'Torque.flowLaws' depends on axioms: [propext, Classical.choice, Quot.sound]
+Branch
+'Torque.branchObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectators
+'Torque.branchSites' depends on axioms: [propext, Classical.choice, Quot.sound]
+ForkValue
+'Torque.Fork.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+OtherFork
+'Torque.otherFork' depends on axioms: [propext, Classical.choice, Quot.sound]
+Expansion
+'Torque.rimBlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+TwoLeaves
+'Torque.twoLeaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Deleted
+'Torque.Three.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separation
+'Torque.forkObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Negative
+'Torque.Obstructed.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Obstructed.tilings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Thin
+'Torque.fourOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.thinObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Peel
+'Torque.EndSite.remove' depends on axioms: [propext, Quot.sound]
+'Torque.pathFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Four
+'Torque.squareFails' depends on axioms: [propext, Classical.choice, Quot.sound]
+EulerDisk
+'Torque.requiredGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Uncut
+'Torque.NoNeck.deleteOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+NoNeck
+'Torque.NoNeck.passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Winding
+'Torque.dualDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exterior
+'Torque.filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fan
+'Torque.windowOfFan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.WindowAt.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Corridor
+'Torque.NoNeck.adjacentFaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Enclose
+'Torque.Clear.hasFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Clear.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cover
+'Torque.Clear.hasNext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Clear.faceWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Clear.edgeWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Clear.siteWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Grow
+'Torque.growCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Solid.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+Incident
+'Torque.Clear.localLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Clear.faceConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows
+'Torque.Clear.windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dozen
+'Torque.Clear.dozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMoves
+'Torque.PairMoves.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTargets
+'Torque.PairMoves.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.PairMoves.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.PairMoves.addMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSize
+'Torque.PairMoves.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairEntry
+'Torque.PairMoves.middleEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.PairMoves.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairPaths
+'Torque.PairMoves.privateConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBoard
+'Torque.PairMoves.entrance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.PairMoves.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSafe
+'Torque.PairMoves.takeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairHop
+'Torque.PairMoves.pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairLift
+'Torque.PairMoves.liftWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairActual
+'Torque.PairMoves.movePair' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairMatch
+'Torque.PairMoves.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairConnect
+'Torque.PairMoves.pairConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTransport
+'Torque.PairMoves.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Prune
+'Torque.Prune.drop' depends on axioms: [propext, Quot.sound]
+PruneCorner
+'Torque.Prune.Corner.double' depends on axioms: [propext, Quot.sound]
+Pocket
+'Torque.Prune.pruneChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Peak
+'Torque.Prune.Pocket.extreme' depends on axioms: [propext, Classical.choice, Quot.sound]
+CornerExist
+'Torque.Prune.cornerOfPeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Restore
+'Torque.Prune.restoreDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+BuildDisk
+'Torque.Prune.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Clear.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wing
+'Torque.Prune.little' depends on axioms: [propext, Classical.choice, Quot.sound]
+WingGate
+'Torque.Prune.visiblePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Retreat
+'Torque.Prune.Passed.united' depends on axioms: [propext, Classical.choice, Quot.sound]
+Trim
+'Torque.Prune.Trim.firm' depends on axioms: [propext, Classical.choice, Quot.sound]
+BuildGeneral
+'Torque.Prune.Passed.buildAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Prune.diskCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairOdd
+'Torque.PairMoves.oddFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSquare
+'Torque.PairMoves.meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairSupply
+'Torque.PairMoves.firstChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairReserve
+'Torque.PairMoves.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.PairMoves.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairBridge
+'Torque.PairMoves.thirdWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelLaw
+'Torque.PairMoves.WindowLaw.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelBox
+'Torque.PairMoves.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelComplete
+'Torque.PairMoves.WindowLaw.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelCut
+'Torque.PairMoves.avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelFree
+'Torque.PairMoves.findTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelShift
+'Torque.PairMoves.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+InsideLaw
+'Torque.PairMoves.InsideLaw.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelSupply
+'Torque.PairMoves.supplyAway' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelBorrow
+'Torque.PairMoves.borrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+PanelRaise
+'Torque.PairMoves.raiseEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskSquare
+'Torque.Mask.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskBits
+'Torque.Mask.pairHop' depends on axioms: [propext, Quot.sound]
+MaskGrid
+'Torque.Mask.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskRead
+'Torque.Mask.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskMove
+'Torque.Mask.encodeMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.Act.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskLabel
+'Torque.Mask.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskRaw
+'Torque.Mask.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskCount
+'Torque.Mask.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskIndex
+'Torque.Mask.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskPath
+'Torque.Mask.centralWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskFace
+'Torque.Mask.isTurn' depends on axioms: [propext, Quot.sound]
+MaskOrient
+'Torque.Mask.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskJump
+'Torque.Mask.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskCircuit
+'Torque.Mask.ccwValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskBox
+'Torque.Mask.holeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskTurn
+'Torque.Mask.centralCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.centralTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskAlt
+'Window.restore2' depends on axioms: [propext]
+'Window.restore6' depends on axioms: [propext]
+MaskSheet
+'Window.usingCorner' depends on axioms: [propext, Quot.sound]
+MaskCommute
+'Torque.Mask.extSlide' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskInsert
+'Torque.Mask.insertSheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskSupply
+'Torque.Mask.prepared' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskCorner
+'Torque.Mask.cornerSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskGood
+'Torque.Mask.goodCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.goodTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskOne
+'Window.one' depends on axioms: [propext, Quot.sound]
+MaskSecond
+'Torque.Mask.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskAvoid
+'Window.limited' depends on axioms: [propext, Quot.sound]
+MaskEscape
+'Torque.Mask.easyTurns' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskReduce
+'Torque.Mask.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskStuck
+'Torque.Mask.trapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskDiagonal
+'Torque.Mask.otherWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskContact
+'Torque.Mask.noGapComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskStock
+'Torque.Mask.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.enterStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskGather
+'Torque.Mask.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskFive
+'Torque.Mask.fiveStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskWorld
+'Torque.Mask.tourValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskOrbit
+'Torque.Mask.centralTour' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskDouble
+'Torque.Mask.prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskShared
+'Torque.Mask.comparePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskOpposite
+'Torque.Mask.oppositePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskGates
+'Torque.Mask.Port.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskEqual
+'Torque.Mask.filledEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.restoreEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ClearComplete
+'Torque.Mask.finalTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.clearComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.cylinderResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiskScope
+'Torque.noNeckPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.failureScope' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskMid
+'Window.restore1' depends on axioms: [propext]
+'Window.restore3' depends on axioms: [propext]
+'Window.restore5' depends on axioms: [propext]
+'Window.restore7' depends on axioms: [propext]
+'Window.usingSlot' depends on axioms: [propext, Quot.sound]
+MaskLoose
+'Torque.Mask.looseGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.looseFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskExchange
+'Torque.Mask.access.bring' depends on axioms: [propext]
+'Torque.Mask.traceBack' depends on axioms: [propext, Quot.sound]
+MaskSimul
+'Torque.Mask.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskTwoPorts
+'Torque.Mask.locateTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskBend
+'Torque.Mask.bentPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskJoinPorts
+'Torque.Mask.blockedTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskAcross
+'Torque.Mask.acrossEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskSparseOpen
+'Torque.Mask.sparseOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskHeavy
+'Torque.Mask.heavyAvoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskLocalLaw
+'Torque.Mask.heavyLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.LocalLaw.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskReserve
+'Torque.Mask.thirdHeavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskChain
+'Torque.Mask.Chain.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskCluster
+'Torque.Mask.holdsOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MaskActive
+'Torque.Mask.commonCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.commonTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+OuterSquare
+'Torque.Outer.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Outer.keepOther' depends on axioms: [propext, Classical.choice, Quot.sound]
+OuterVisit
+'Torque.Outer.entering' depends on axioms: [propext, Classical.choice, Quot.sound]
+OuterExtend
+'Torque.Outer.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+OuterGate
+'Torque.Outer.Visit.touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Outer.into' depends on axioms: [propext, Quot.sound]
+OuterCapacity
+'Torque.Outer.extendMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+OuterComplete
+'Torque.Mask.ClusterData.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrameRead
+'Torque.Patch.chooseHop' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrameLaw
+'Torque.Patch.Embeds.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrameTransfer
+'Torque.Patch.Embeds.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+RimRing
+'Torque.Patch.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+RimShift
+'Torque.Patch.remote' depends on axioms: [propext, Classical.choice, Quot.sound]
+RimReserve
+'Torque.Patch.Reserve.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+RimReach
+'Torque.Patch.everyRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+RimCluster
+'Torque.Mask.clusterPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarShape
+'Torque.Star.resultOf' depends on axioms: [propext]
+StarDeduce
+'Torque.Star.normalize' depends on axioms: [propext]
+'Torque.Star.solve' depends on axioms: [propext]
+'Torque.Star.along' depends on axioms: [propext]
+StarForms
+StarTurns
+'Torque.Star.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarPath
+'Torque.Star.addCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Star.tourEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarOffer
+StarOffer.lean:18:32: warning: This simp argument is unused:
+  Nat.testBit_two_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [addAt, Nat.testBit_xor, m]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+StarOffer.lean:19:74: warning: This simp argument is unused:
+  Nat.testBit_two_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [addAt, Nat.testBit_xor, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+StarOffer.lean:43:48: warning: This simp argument is unused:
+  Nat.testBit_two_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [addAt, Nat.testBit_and, Nat.testBit_xor, p]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Torque.Star.offer' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarSupply
+'Torque.Star.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarAccount
+'Torque.Star.borrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarTwin
+'Torque.Star.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarJoin
+'Torque.Star.actualBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarIndex
+StarIndex.lean:61:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+StarIndex.lean:61:43: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Torque.Star.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarField
+'Torque.Star.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarFace
+'Torque.Star.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Star.reverseTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarBuffer
+'Torque.Star.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarMotion
+'Torque.Star.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Star.usable' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarCriterion
+'Torque.Star.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Star9_1
+'Torque.Star.rank9_1' depends on axioms: [propext, Quot.sound]
+Star9_2
+'Torque.Star.rank9_2' depends on axioms: [propext, Quot.sound]
+Star9_3
+'Torque.Star.rank9_3' depends on axioms: [propext, Quot.sound]
+Star9_4
+'Torque.Star.rank9_4' depends on axioms: [propext, Quot.sound]
+StarLayers9
+'Torque.Star.small9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Star10_1
+'Torque.Star.rank10_1' depends on axioms: [propext, Quot.sound]
+Star10_2
+'Torque.Star.rank10_2' depends on axioms: [propext, Quot.sound]
+Star10_3
+'Torque.Star.rank10_3' depends on axioms: [propext, Quot.sound]
+Star10_4
+'Torque.Star.rank10_4' depends on axioms: [propext, Quot.sound]
+Star10_5
+'Torque.Star.rank10_5' depends on axioms: [propext, Quot.sound]
+StarLayers10
+'Torque.Star.small10' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+--- Independent rank worker a ---
+Tue Dec 29 21:28:37 UTC 2026
+Star12_6
+'Torque.Star.rank12_6' depends on axioms: [propext, Quot.sound]
+Tue Dec 29 21:31:38 UTC 2026
+Star12_2
+'Torque.Star.rank12_2' depends on axioms: [propext, Quot.sound]
+Tue Dec 29 21:32:31 UTC 2026
+Star12_3
+'Torque.Star.rank12_3' depends on axioms: [propext, Quot.sound]
+
+--- Independent rank worker b ---
+Tue Dec 29 21:28:37 UTC 2026
+Star12_5
+'Torque.Star.rank12_5' depends on axioms: [propext, Quot.sound]
+Tue Dec 29 21:31:08 UTC 2026
+Star12_1
+'Torque.Star.rank12_1' depends on axioms: [propext, Quot.sound]
+Tue Dec 29 21:31:54 UTC 2026
+Star12_4
+'Torque.Star.rank12_4' depends on axioms: [propext, Quot.sound]
+
+--- StarLayers12 through AllHeights, scope audit and kernel replay ---
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Tue Dec 29 21:35:37 UTC 2026
+StarLayers12
+'Torque.Star.small12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:40 UTC 2026
+StarScope
+'Torque.Star.starPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Star.coveredPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:41 UTC 2026
+SpinePart
+'Torque.Spine.Half.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:42 UTC 2026
+SpineRoot
+'Torque.Spine.touching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:43 UTC 2026
+SpineBase
+'Torque.Spine.existsCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:44 UTC 2026
+SpineFirm
+'Torque.Spine.Block.localLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.Block.faceConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:46 UTC 2026
+SpineTrim
+'Torque.Spine.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:47 UTC 2026
+SpineCentre
+'Torque.Spine.centreExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.Centre.site' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:50 UTC 2026
+SpineBoundary
+'Torque.Spine.centreConnected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:51 UTC 2026
+SpineBasin
+SpineBasin.lean:77:63: warning: Unused tactic linter: `skip` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Torque.Spine.spreadFace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:52 UTC 2026
+SpineExpand
+'Torque.Spine.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:53 UTC 2026
+SpineOwn
+'Torque.Spine.allRims' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:54 UTC 2026
+SpineBridge
+'Torque.Spine.exhausted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:55 UTC 2026
+SpineWindow
+'Torque.Spine.mainPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:56 UTC 2026
+SpineFan
+SpineFan.lean:40:22: warning: This simp argument is unused:
+  rev
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [opp, dx, dy, ← sub_eq_add_neg] at l t r b
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SpineFan.lean:40:26: warning: This simp argument is unused:
+  opp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rev, dx, dy, ← sub_eq_add_neg] at l t r b
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SpineFan.lean:40:30: warning: This simp argument is unused:
+  dx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rev, opp, dy, ← sub_eq_add_neg] at l t r b
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SpineFan.lean:40:33: warning: This simp argument is unused:
+  dy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rev, opp, dx, ← sub_eq_add_neg] at l t r b
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Torque.Spine.centralFan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:35:59 UTC 2026
+SpineHeavy
+SpineHeavy.lean:42:28: warning: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Torque.Spine.sharedWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.CentralWindow.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:01 UTC 2026
+SpineHub
+'Torque.Spine.edgeCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:02 UTC 2026
+SpineGuard
+'Torque.Spine.screened' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:03 UTC 2026
+SpineLabel
+'Torque.Spine.cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:04 UTC 2026
+SpineScope
+'Torque.Spine.severalPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:05 UTC 2026
+SpineEscape
+'Torque.Spine.escapeHub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:06 UTC 2026
+SpinePatch
+'Torque.Spine.centralPatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:07 UTC 2026
+SpineSupply
+'Torque.Spine.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:08 UTC 2026
+SpineSeparate
+'Torque.Spine.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:09 UTC 2026
+SpineWall
+'Torque.Spine.ArmFace.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:10 UTC 2026
+SpineCap9
+'Torque.Spine.capacity9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.capacity9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.capacity9_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:11 UTC 2026
+SpineCap10
+'Torque.Spine.capacity10_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.capacity10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.capacity10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:13 UTC 2026
+SpineCap12
+'Torque.Spine.capacity12_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.capacity12_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.capacity12_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:14 UTC 2026
+SpineBuffer
+'Torque.Spine.Accurate.buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:15 UTC 2026
+SpineForms
+'Torque.Spine.patch9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.patch10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.patch12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:17 UTC 2026
+SpineChart
+'Torque.Spine.Chart.rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:20 UTC 2026
+SpineTail
+'Torque.Spine.Chart.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:25 UTC 2026
+SpineReal
+Tue Dec 29 21:36:26 UTC 2026
+SpineSolve
+'Torque.Spine.Chart.solve9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.Chart.solve10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Spine.Chart.solve12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:30 UTC 2026
+SpineBare
+'Torque.Spine.noBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:41 UTC 2026
+SpineTurn
+'Torque.Spine.Chart.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:42 UTC 2026
+SpineCases
+'Torque.Spine.finalCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:43 UTC 2026
+SpineIsland
+'Torque.Spine.island' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:44 UTC 2026
+SpineShore
+'Torque.Spine.twoShore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:45 UTC 2026
+SpineBag
+'Torque.Spine.Island.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:46 UTC 2026
+SpineSmall
+'Torque.Spine.colorsExist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:47 UTC 2026
+SpineEight
+'Torque.Spine.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:48 UTC 2026
+SpineSplit
+'Torque.Spine.captureAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:49 UTC 2026
+SpineSilent
+'Torque.Spine.hush' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:50 UTC 2026
+SpineCharge
+'Torque.Spine.Chart.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:53 UTC 2026
+SpineEnd
+'Torque.Spine.sufficesAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:36:54 UTC 2026
+PC8144
+'Torque.twinLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.classificationPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.classificationEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.noNeckPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:37:00 UTC 2026
+OddFlux
+'Torque.Odd.potentials' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:37:03 UTC 2026
+OddCancel
+'Torque.Odd.evenMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:37:05 UTC 2026
+OddLoop
+'Torque.Odd.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:37:06 UTC 2026
+OddPhysical
+'Torque.Odd.cancelPaths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tue Dec 29 21:37:07 UTC 2026
+AllHeights
+'Torque.everyHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.allHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.noNeckEveryHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torque.Solid : List Site → Prop :=
+fun D => Connected fun x => x ∉ D
+def Torque.Connected : Board → Prop :=
+fun B =>
+  ∀ (U : Site → Prop),
+    (∀ (p : Hop), B (src p) → B (dst p) → U (src p) → U (dst p)) → ∀ (o : Site), B o → U o → ∀ (v : Site), B v → U v
+def Torque.NoNeck : List Site → Prop :=
+fun D => ∀ (p : Hop), src p ∈ D → dst p ∈ D → Connected (disk (remainder D p))
+def Torque.NontrivialBase : Board → Prop :=
+fun B => ∃ o p q r, Fork B o p q r
+def Torque.Balanced : List Site → Prop :=
+fun D => (List.filter color D).length = (List.filter (fun v => !color v) D).length
+def Torque.Cylinder : Board → List (List Hop) → Prop :=
+fun B L => matchings B true L ∧ finish true L = true ∧ fill B noneV L noneV
+def Torque.Linked : Board → Levels → Levels → Prop :=
+fun B L R => Padded B color true color true L R
+def Torque.Padded : Board → Bits → Bool → Bits → Bool → Levels → Levels → Prop :=
+fun B s b t c L R => ∃ m n, Fixed B s b t c (L ++ pads m) (R ++ pads n)
+def Torque.twist : List (List Hop) → ℤ :=
+fun L => quarters L / 4
+def Torque.Complete : {D : List Site} → D.Nodup → Prop :=
+fun {D} nd => Function.Bijective ⇑(twistHom nd)
+Torque.Mask.cylinderResult {D : List Site} (nd : D.Nodup) (conn : Connected (disk D)) (nt : NontrivialBase (disk D))
+  (solid : Solid D) (nn : NoNeck D) (bal : Balanced D) :
+  (∀ (L R : List (List Hop)), Cylinder (disk D) L → Cylinder (disk D) R → twist L = twist R → Linked (disk D) L R) ∧
+    ∀ (z : ℤ), ∃ L, Cylinder (disk D) L ∧ twist L = z
+Torque.noNeckIff {D : List Site} (nd : D.Nodup) (inh : ∃ x, x ∈ D) (bal : Balanced D) (conn : Connected (disk D))
+  (solid : Solid D) (nn : NoNeck D) : Complete nd ↔ NontrivialBase (disk D)
+Torque.noNeckPhysical {D : List Site} (nd : D.Nodup) (inh : ∃ x, x ∈ D) (bal : Balanced D) (conn : Connected (disk D))
+  (solid : Solid D) (nn : NoNeck D) :
+  ((∀ (L R : List (List Hop)), Cylinder (disk D) L → Cylinder (disk D) R → twist L = twist R → Linked (disk D) L R) ∧
+      ∀ (z : ℤ), ∃ L, Cylinder (disk D) L ∧ twist L = z) ↔
+    NontrivialBase (disk D)
+Torque.failureScope {D : List Site} (nd : D.Nodup) (bal : Balanced D) (conn : Connected (disk D))
+  (nt : NontrivialBase (disk D)) (solid : Solid D) :
+  ¬Complete nd ↔
+    (∃ p, src p ∈ D ∧ dst p ∈ D ∧ ¬Connected (disk (remainder D p))) ∧
+      ∃ L R,
+        Cylinder (disk D) L ∧
+          Cylinder (disk D) R ∧
+            L.length = heightTest D ∧ R.length = heightTest D ∧ twist L = twist R ∧ ¬Linked (disk D) L R
+'Torque.Mask.cylinderResult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.noNeckIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.noNeckPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.failureScope' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torque.Mask.HeavyWindow : List Site → Site → Prop :=
+fun D a =>
+  ∀ (p : Hop),
+    src p ∈ nine a →
+      dst p ∈ nine a → ∃ x ∈ nine a, ¬hit p x ∧ (List.filter color D).length ≤ (componentOff D p x).length
+Torque.Mask.looseGood {D : List Site} {a : Site} {s : Bits} (nd : D.Nodup) (cn : Connected (disk D)) (bal : Balanced D)
+  (w : WindowAt D a) (u : Reach (disk D) s) (d : PairMoves.occupied 2 7 a s) : Mask.Ready (detector (disk D)) s a
+Torque.Mask.heavyLaw {D : List Site} {a : Site} (nd : D.Nodup) (cn : Connected (disk D)) (bal : Balanced D)
+  (w : WindowAt D a) (hw : Mask.HeavyWindow D a) : Mask.LocalLaw D a (Mask.value (detector (disk D)))
+Torque.Mask.LocalLaw.cross {D : List Site} {a : Site} {s : Bits} {e : Hop} {L : Bits → Site → Motion (disk D)}
+  (u : Mask.LocalLaw D a L) (a1 : WindowAt D a) (h : Reach (disk D) s) (v : live (disk D) s e)
+  (b : Mixed (disk (nine a)) s) (d : Mixed (disk (nine a)) (step s e)) :
+  Core.Carries (detector (disk D) s e) (L s a) (L (step s e) a)
+Torque.Mask.Chain.agree {D : List Site} {a b : Site} {s : Bits} (path : Mask.Chain D b a) (nd : D.Nodup)
+  (cn : Connected (disk D)) (bal : Balanced D) (hs : Reach (disk D) s) (k : PairMoves.active a b s) :
+  Mask.value (detector (disk D)) s a = Mask.value (detector (disk D)) s b
+'Torque.Mask.looseGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.heavyLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.LocalLaw.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.Mask.Chain.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Torque.Mask.ClusterData (D : List Site) (a : Site) : Type
+number of parameters: 2
+fields:
+  Torque.Mask.ClusterData.root : Mask.MainWindow D a
+  Torque.Mask.ClusterData.covered : Mask.CoveredEdges D a
+  Torque.Mask.ClusterData.tag : Site → Site
+  Torque.Mask.ClusterData.labels : Outer.Labels (disk D) (Mask.cluster D a) self.tag
+  Torque.Mask.ClusterData.bound : Outer.Bounded D (Mask.cluster D a) self.tag
+constructor:
+  Torque.Mask.ClusterData.mk {D : List Site} {a : Site} (root : Mask.MainWindow D a) (covered : Mask.CoveredEdges D a)
+    (tag : Site → Site) (labels : Outer.Labels (disk D) (Mask.cluster D a) tag)
+    (bound : Outer.Bounded D (Mask.cluster D a) tag) : Mask.ClusterData D a
+def Torque.Outer.Bounded : {I : Type} → List Site → Board → (Site → I) → Prop :=
+fun {I} D K tag =>
+  ∀ (i : I), ∃ p, Outer.LargeSide D K p ∧ ∀ (x : Site), K x → Outer.AccessGate (disk D) K tag i x → hit p x
+def Torque.Mask.CoversFaces : List Site → Site → Prop :=
+fun D a =>
+  ∀ {q r t p : Hop},
+    Box q r t p →
+      src q ∈ D →
+        dst q ∈ D →
+          src t ∈ D →
+            dst t ∈ D → ∃ v, Mask.Chain D a v ∧ src q ∈ nine v ∧ dst q ∈ nine v ∧ src t ∈ nine v ∧ dst t ∈ nine v
+Torque.Mask.ClusterData.criterion {D : List Site} {a : Site} (x : Mask.ClusterData D a) (nd : D.Nodup)
+  (cn : Connected (disk D)) (bal : Balanced D) (solid : Solid D) (nt : NontrivialBase (disk D))
+  (c : Mask.CoversFaces D a) : Complete nd ↔ ¬Obstructed D
+'Torque.Mask.ClusterData.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive Torque.Patch.RimSpan : List Site → Patch.Faces → Site → Site → Site → Site → Prop
+number of parameters: 2
+constructors:
+Torque.Patch.RimSpan.here : ∀ {D : List Site} {base : Patch.Faces} {x y z w : Site},
+  base x y z w → Patch.RimSpan D base x y z w
+Torque.Patch.RimSpan.turn : ∀ {D : List Site} {base : Patch.Faces} {x y z w : Site},
+  Patch.Ring (disk D) x y z w → Patch.RimSpan D base y z w x → Patch.RimSpan D base x y z w
+Torque.Patch.RimSpan.across : ∀ {D : List Site} {base : Patch.Faces} {E : Patch.Frame (disk D) 6} {L : List Site},
+  Patch.Embeds E Patch.grid →
+    Patch.Ring (disk D) (E.pt 1) (E.pt 4) (E.pt 3) (E.pt 0) →
+      Patch.Reserve D E L →
+        Patch.RimSpan D base (E.pt 5) (E.pt 4) (E.pt 1) (E.pt 2) →
+          Patch.RimSpan D base (E.pt 1) (E.pt 4) (E.pt 3) (E.pt 0)
+structure Torque.Patch.Reserve (D : List Site) (E : Patch.Frame (disk D) 6) (L : List Site) : Prop
+number of parameters: 3
+fields:
+  Torque.Patch.Reserve.zone : PairMoves.Zone (disk D) L
+  Torque.Patch.Reserve.size : (List.filter color D).length ≤ L.length
+  Torque.Patch.Reserve.a : E.pt 1 ∉ L
+  Torque.Patch.Reserve.b : E.pt 4 ∉ L
+  Torque.Patch.Reserve.c : E.pt 3 ∉ L
+  Torque.Patch.Reserve.d : E.pt 0 ∉ L
+  Torque.Patch.Reserve.l : E.pt 5 ∈ L
+  Torque.Patch.Reserve.r : E.pt 2 ∈ L
+constructor:
+  Torque.Patch.Reserve.mk {D : List Site} {E : Patch.Frame (disk D) 6} {L : List Site}
+    (zone : PairMoves.Zone (disk D) L) (size : (List.filter color D).length ≤ L.length) (a : E.pt 1 ∉ L)
+    (b : E.pt 4 ∉ L) (c : E.pt 3 ∉ L) (d : E.pt 0 ∉ L) (l : E.pt 5 ∈ L) (r : E.pt 2 ∈ L) : Patch.Reserve D E L
+def Torque.Patch.Exhausts : List Site → Patch.Faces → Prop :=
+fun D base =>
+  ∀ {q r t p : Hop},
+    Box q r t p →
+      src q ∈ D →
+        dst q ∈ D →
+          src t ∈ D →
+            dst t ∈ D →
+              Patch.RimSpan D base (src q) (src t) (dst t) (dst q) ∧
+                Patch.RimSpan D base (dst q) (dst t) (src t) (src q)
+def Torque.Mask.Home : List Site → Site → Patch.Faces :=
+fun D a x y z w =>
+  ∃ v,
+    Mask.Chain D a v ∧
+      x ∈ nine v ∧ y ∈ nine v ∧ z ∈ nine v ∧ w ∈ nine v ∧ (Mask.positive v x y z w ∨ Mask.positive v x w z y)
+Torque.Mask.clusterPhysical {D : List Site} {a : Site} (c : Mask.ClusterData D a) (nd : D.Nodup)
+  (cn : Connected (disk D)) (bal : Balanced D) (solid : Solid D) (nt : NontrivialBase (disk D))
+  (h : Patch.Exhausts D (Mask.Home D a)) :
+  ((∀ (L R : List (List Hop)), Cylinder (disk D) L → Cylinder (disk D) R → twist L = twist R → Linked (disk D) L R) ∧
+      ∀ (z : ℤ), ∃ L, Cylinder (disk D) L ∧ twist L = z) ↔
+    ¬Obstructed D
+'Torque.Mask.clusterPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torque.Star.Physical : List Site → Prop :=
+fun D =>
+  (∀ (L R : List (List Hop)), Cylinder (disk D) L → Cylinder (disk D) R → twist L = twist R → Linked (disk D) L R) ∧
+    ∀ (z : ℤ), ∃ L, Cylinder (disk D) L ∧ twist L = z
+def Torque.Star.Buffer : {B : Board} → (S : Star.Shape) → Patch.Frame B S.n → Prop :=
+fun {B} S E =>
+  ∀ (p : Hop),
+    B (src p) →
+      B (dst p) →
+        ¬(src p ∈ Star.sites E ∧ dst p ∈ Star.sites E) →
+          ∃ L,
+            (∀ (v : Site), v ∈ L ↔ v ∈ Star.sites E ∧ ¬hit p v) ∧
+              L.Nodup ∧
+                Connected (disk L) ∧
+                  5 ≤ L.length ∧
+                    ∃ x y z w, Star.Face S E x y z w ∧ Patch.Ring B x y z w ∧ [x, y, z, w].Nodup ∧ [x, y, z, w] ⊆ L
+structure Torque.Star.LayoutData (D : List Site) (S : Star.Shape) (Z : Patch.Frame (disk D) S.n) (L : List Site) : Type
+number of parameters: 4
+fields:
+  Torque.Star.LayoutData.perm : D.Perm (Star.sites Z ++ L)
+  Torque.Star.LayoutData.induced : Star.Induced S Z
+  Torque.Star.LayoutData.off : Star.Buffer S Z
+  Torque.Star.LayoutData.rich : Outer.rich (disk (Star.sites Z))
+  Torque.Star.LayoutData.tag : Site → Site
+  Torque.Star.LayoutData.labels : Outer.Labels (disk D) (disk (Star.sites Z)) self.tag
+  Torque.Star.LayoutData.bound : Outer.Bounded D (disk (Star.sites Z)) self.tag
+  Torque.Star.LayoutData.cover : Patch.Exhausts D (Star.Home S Z)
+constructor:
+  Torque.Star.LayoutData.mk {D : List Site} {S : Star.Shape} {Z : Patch.Frame (disk D) S.n} {L : List Site}
+    (perm : D.Perm (Star.sites Z ++ L)) (induced : Star.Induced S Z) (off : Star.Buffer S Z)
+    (rich : Outer.rich (disk (Star.sites Z))) (tag : Site → Site)
+    (labels : Outer.Labels (disk D) (disk (Star.sites Z)) tag) (bound : Outer.Bounded D (disk (Star.sites Z)) tag)
+    (cover : Patch.Exhausts D (Star.Home S Z)) : Star.LayoutData D S Z L
+def Torque.Star.Capacity : {B : Board} → {n : ℕ} → Patch.Frame B n → List Site → ℕ → ℕ → ((ℕ → Prop) → Prop) → Prop :=
+fun {B} {n} E L H k good =>
+  ∀ (U : List Site), U.Nodup → U ⊆ L → U.length + k = H → good fun i => ∃ x ∈ U, Star.contact E x i
+structure Torque.Star.Tests9 {B : Board} (E : Patch.Frame B Star.S9.n) (L : List Site) (H : ℕ) : Prop
+number of parameters: 4
+fields:
+  Torque.Star.Tests9.embed : Patch.Embeds E Star.S9.edges
+  Torque.Star.Tests9.ext : Star.Exterior E L
+  Torque.Star.Tests9.c1 : Star.Capacity E L H 1 Star.ready9_1
+  Torque.Star.Tests9.c2 : Star.Capacity E L H 2 Star.ready9_2
+  Torque.Star.Tests9.c3 : Star.Capacity E L H 3 Star.ready9_3
+  Torque.Star.Tests9.left : Star.Separate E 1 6
+  Torque.Star.Tests9.right : Star.Separate E 4 6
+constructor:
+  Torque.Star.Tests9.mk {B : Board} {E : Patch.Frame B Star.S9.n} {L : List Site} {H : ℕ}
+    (embed : Patch.Embeds E Star.S9.edges) (ext : Star.Exterior E L) (c1 : Star.Capacity E L H 1 Star.ready9_1)
+    (c2 : Star.Capacity E L H 2 Star.ready9_2) (c3 : Star.Capacity E L H 3 Star.ready9_3) (left : Star.Separate E 1 6)
+    (right : Star.Separate E 4 6) : Star.Tests9 E L H
+structure Torque.Star.Tests10 {B : Board} (E : Patch.Frame B Star.S10.n) (L : List Site) (H : ℕ) : Prop
+number of parameters: 4
+fields:
+  Torque.Star.Tests10.embed : Patch.Embeds E Star.S10.edges
+  Torque.Star.Tests10.ext : Star.Exterior E L
+  Torque.Star.Tests10.c1 : Star.Capacity E L H 1 Star.ready10_1
+  Torque.Star.Tests10.c2 : Star.Capacity E L H 2 Star.ready10_2
+  Torque.Star.Tests10.c3 : Star.Capacity E L H 3 Star.ready10_3
+constructor:
+  Torque.Star.Tests10.mk {B : Board} {E : Patch.Frame B Star.S10.n} {L : List Site} {H : ℕ}
+    (embed : Patch.Embeds E Star.S10.edges) (ext : Star.Exterior E L) (c1 : Star.Capacity E L H 1 Star.ready10_1)
+    (c2 : Star.Capacity E L H 2 Star.ready10_2) (c3 : Star.Capacity E L H 3 Star.ready10_3) : Star.Tests10 E L H
+structure Torque.Star.Tests12 {B : Board} (E : Patch.Frame B Star.S12.n) (L : List Site) (H : ℕ) : Prop
+number of parameters: 4
+fields:
+  Torque.Star.Tests12.embed : Patch.Embeds E Star.S12.edges
+  Torque.Star.Tests12.ext : Star.Exterior E L
+  Torque.Star.Tests12.c1 : Star.Capacity E L H 1 Star.ready12_1
+  Torque.Star.Tests12.c2 : Star.Capacity E L H 2 Star.ready12_2
+  Torque.Star.Tests12.c3 : Star.Capacity E L H 3 Star.ready12_3
+constructor:
+  Torque.Star.Tests12.mk {B : Board} {E : Patch.Frame B Star.S12.n} {L : List Site} {H : ℕ}
+    (embed : Patch.Embeds E Star.S12.edges) (ext : Star.Exterior E L) (c1 : Star.Capacity E L H 1 Star.ready12_1)
+    (c2 : Star.Capacity E L H 2 Star.ready12_2) (c3 : Star.Capacity E L H 3 Star.ready12_3) : Star.Tests12 E L H
+inductive Torque.Star.Witness : List Site → Prop
+number of parameters: 1
+constructors:
+Torque.Star.Witness.tail : ∀ {D : List Site} {Z : Patch.Frame (disk D) Star.S9.n} {L : List Site}
+  (a : Star.LayoutData D Star.S9 Z L), Star.Tests9 Z L (List.filter color D).length → Star.Witness D
+Torque.Star.Witness.three : ∀ {D : List Site} {Z : Patch.Frame (disk D) Star.S10.n} {L : List Site}
+  (a : Star.LayoutData D Star.S10 Z L), Star.Tests10 Z L (List.filter color D).length → Star.Witness D
+Torque.Star.Witness.four : ∀ {D : List Site} {Z : Patch.Frame (disk D) Star.S12.n} {L : List Site}
+  (a : Star.LayoutData D Star.S12 Z L), Star.Tests12 Z L (List.filter color D).length → Star.Witness D
+def Torque.Star.Covered : List Site → Prop :=
+fun D =>
+  ¬NontrivialBase (disk D) ∨
+    Obstructed D ∨ NoNeck D ∨ Star.Witness D ∨ ∃ a, Nonempty (Mask.ClusterData D a) ∧ Patch.Exhausts D (Mask.Home D a)
+Torque.Star.starPhysical {D : List Site} (h : Star.Witness D) (nd : D.Nodup) (cn : Connected (disk D))
+  (bal : Balanced D) (solid : Solid D) (nt : NontrivialBase (disk D)) : Star.Physical D ↔ ¬Obstructed D
+'Torque.Star.starPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torque.Star.coveredPhysical {D : List Site} (nd : D.Nodup) (inh : ∃ v, v ∈ D) (cn : Connected (disk D))
+  (bal : Balanced D) (solid : Solid D) (h : Star.Covered D) : Star.Physical D ↔ NontrivialBase (disk D) ∧ ¬Obstructed D
+'Torque.Star.coveredPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Torque.Spine.Half (D : List Site) (p : Hop) (x : Site) : Prop
+number of parameters: 3
+fields:
+  Torque.Spine.Half.a : src p ∈ D
+  Torque.Spine.Half.b : dst p ∈ D
+  Torque.Spine.Half.side : Entry D p x
+  Torque.Spine.Half.big : (List.filter color D).length ≤ (componentOff D p x).length
+constructor:
+  Torque.Spine.Half.mk {D : List Site} {p : Hop} {x : Site} (a : src p ∈ D) (b : dst p ∈ D) (side : Entry D p x)
+    (big : (List.filter color D).length ≤ (componentOff D p x).length) : Spine.Half D p x
+def Torque.Spine.Centre : List Site → Site → Prop :=
+fun D f => Full D f ∧ ∀ (p : Hop) (x : Site), Spine.Half D p x → Spine.Meets D p x f
+def Torque.Spine.Single : List Site → Site → Prop :=
+fun D a => Spine.Centre D a ∧ ∀ (b : Site), Spine.Centre D b → b = a
+def Torque.Spine.Several : List Site → Prop :=
+fun D => ∃ a b, Spine.Centre D a ∧ Spine.Centre D b ∧ a ≠ b
+Torque.Spine.severalPhysical {D : List Site} (d : Prune.Passed D) (cn : Connected (disk D))
+  (nt : NontrivialBase (disk D)) (h : Spine.Several D) : Star.Physical D
+'Torque.Spine.severalPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Torque.Spine.remaining {D : List Site} (d : Prune.Passed D) (cn : Connected (disk D)) (nt : NontrivialBase (disk D))
+  (bad : ¬Star.Physical D) : ∃ a, Spine.Single D a ∧ ¬Star.Witness D
+'Torque.Spine.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torque.Spine.Chart.Parallel : {D : List Site} → {a : Site} → Spine.Chart D a → Prop :=
+fun {D} {a} c => ¬c.East ∧ ¬c.West
+def Torque.Spine.Chart.Elbow : {D : List Site} → {a : Site} → Spine.Chart D a → Prop :=
+fun {D} {a} c => c.Down ∧ c.East ∧ ¬c.Up ∧ ¬c.West ∧ ¬c.Present (-1, 1) ∧ ¬c.Present (0, 2)
+Torque.Spine.finalCases {D : List Site} (d : Prune.Passed D) (cn : Connected (disk D)) (nt : NontrivialBase (disk D))
+  (bad : ¬Star.Physical D) : ∃ a, Spine.Single D a ∧ ∃ c, c.Parallel ∨ c.Elbow
+'Torque.Spine.finalCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive Torque.Obstructed : List Site → Prop
+number of parameters: 1
+constructors:
+Torque.Obstructed.fork : ∀ {D : List Site} {o : Site}, ThreeComponents D o → Obstructed D
+Torque.Obstructed.neck : ∀ {D : List Site} {q : Hop}, NeckFailure D q → Obstructed D
+Torque.Obstructed.twin : ∀ {D : List Site} {e f r t p : Hop} {A C : List Site},
+  Box e r t p →
+    OuterSplit D A C e t →
+      Side (disk D) e A →
+        Side (disk D) f C →
+          Paired D A C e f →
+            A.length + 2 = (List.filter color D).length →
+              C.length + 2 = (List.filter color D).length → 2 ≤ C.length → Obstructed D
+def Torque.ThreeComponents : List Site → Site → Prop :=
+fun D o =>
+  o ∈ D ∧ ∃ x ∈ D, ∃ y ∈ D, ∃ z ∈ D, x ≠ o ∧ y ≠ o ∧ z ≠ o ∧ ¬Joined D o x y ∧ ¬Joined D o y z ∧ ¬Joined D o z x
+def Torque.NeckFailure : List Site → Hop → Prop :=
+fun D q =>
+  src q ∈ D ∧
+    dst q ∈ D ∧
+      (∃ x, Entry D q x) ∧ ∀ (x : Site), Entry D q x → (componentOff D q x).length < (List.filter color D).length
+def Torque.Paired : List Site → List Site → List Site → Hop → Hop → Prop :=
+fun D A C e f =>
+  ∀ (p q u v : Hop),
+    src p ∈ D →
+      dst p ∈ D →
+        src q ∈ D →
+          dst q ∈ D →
+            apart p q →
+              rewired p q u v →
+                Silent A e p q u v ∧ Silent C f p q u v ∨ Middle D A C p q ∧ curl e p q u v + curl f p q u v = 0
+def Torque.OuterSplit : List Site → List Site → List Site → Hop → Hop → Prop :=
+fun D A C e t => D.Perm (src e :: dst e :: src t :: dst t :: (A ++ C))
+structure Torque.Side (B : Board) (e : Hop) (A : List Site) : Prop
+number of parameters: 3
+fields:
+  Torque.Side.off : ∀ x ∈ A, ¬hit e x
+  Torque.Side.closed : ∀ (q : Hop), B (src q) → B (dst q) → apart e q → (src q ∈ A ↔ dst q ∈ A)
+constructor:
+  Torque.Side.mk {B : Board} {e : Hop} {A : List Site} (off : ∀ x ∈ A, ¬hit e x)
+    (closed : ∀ (q : Hop), B (src q) → B (dst q) → apart e q → (src q ∈ A ↔ dst q ∈ A)) : Side B e A
+Torque.twinLocal {D A C : List Site} {e f r t p : Hop} (nd : D.Nodup) (b : Box e r t p) (sp : OuterSplit D A C e t)
+  (m : Paired D A C e f) : Uses f e ∨ Uses f (rev t) ∨ Uses f r ∨ Uses f p
+Torque.classification {D : List Site} (nd : D.Nodup) (inh : ∃ x, x ∈ D) (bal : Balanced D) (cn : Connected (disk D))
+  (solid : Solid D) : Function.Bijective ⇑(twistHom nd) ↔ NontrivialBase (disk D) ∧ ¬Obstructed D
+Torque.classificationPhysical {D : List Site} (nd : D.Nodup) (inh : ∃ x, x ∈ D) (bal : Balanced D)
+  (cn : Connected (disk D)) (solid : Solid D) :
+  ((∀ (L R : List (List Hop)), Cylinder (disk D) L → Cylinder (disk D) R → twist L = twist R → Linked (disk D) L R) ∧
+      ∀ (z : ℤ), ∃ L, Cylinder (disk D) L ∧ twist L = z) ↔
+    NontrivialBase (disk D) ∧ ¬Obstructed D
+Torque.classificationEqual {D : List Site} (nd : D.Nodup) (bal : Balanced D) (cn : Connected (disk D)) (solid : Solid D)
+  (nt : NontrivialBase (disk D)) :
+  (∀ (L R : List (List Hop)),
+      Cylinder (disk D) L → Cylinder (disk D) R → L.length = R.length → twist L = twist R → Linked (disk D) L R) ↔
+    ¬Obstructed D
+'Torque.twinLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.classificationPhysical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.classificationEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Torque.Tiled : Board → Levels → Prop :=
+fun B L => matchings B true L ∧ fill B noneV L noneV
+def Torque.AfterPadding : Board → Levels → Levels → Prop :=
+fun B L R => Padded B color true (go color (List.flatten L)) (finish true L) L R
+def Torque.quarters : List (List Hop) → ℤ :=
+fun L => score L.flatten.reverse
+def Torque.score : List Hop → ℤ :=
+fun x => List.brecOn x score._f
+def Torque.det : Hop → Hop → ℤ :=
+fun p q => if common p q then dx p.d * dy q.d - dy p.d * dx q.d else 0
+def Torque.plug : Bool → Bits → Bits :=
+fun b s v => decide (color v = b) ^^ s v
+def Torque.fitted : Board → List Hop → Bits → Bits → Prop :=
+fun B l p q => ∀ (v : Site), B v → (used l v → p v = false ∧ q v = false) ∧ (¬used l v → q v = !p v)
+inductive Torque.TileStep : Levels → Levels → Prop
+number of parameters: 0
+constructors:
+Torque.TileStep.order : ∀ {l r : List Hop}, l.Perm r → TileStep [l] [r]
+Torque.TileStep.plane : ∀ {p q u v : Hop} {l : List Hop}, rewired p q u v → TileStep [p :: q :: l] [u :: v :: l]
+Torque.TileStep.upright : ∀ {l r : List Hop} (p : Hop), TileStep [l ++ [p], rev p :: r] [l, r]
+inductive Torque.Fixed : Board → Bits → Bool → Bits → Bool → Levels → Levels → Prop
+number of parameters: 1
+constructors:
+Torque.Fixed.basic : ∀ {B : Board} {s : Bits} {b : Bool} {t : Bits} {c : Bool} {L R : Levels},
+  Run B s b t c L → Run B s b t c R → TileStep L R → Fixed B s b t c L R
+Torque.Fixed.stay : ∀ {B : Board} {s : Bits} {b : Bool} {t : Bits} {c : Bool} {L : Levels},
+  Run B s b t c L → Fixed B s b t c L L
+Torque.Fixed.symm : ∀ {B : Board} {s : Bits} {b : Bool} {t : Bits} {c : Bool} {L R : Levels},
+  Fixed B s b t c L R → Fixed B s b t c R L
+Torque.Fixed.trans : ∀ {B : Board} {s : Bits} {b : Bool} {t : Bits} {c : Bool} {L R U : Levels},
+  Fixed B s b t c L R → Fixed B s b t c R U → Fixed B s b t c L U
+Torque.Fixed.app : ∀ {B : Board} {s : Bits} {b : Bool} {t : Bits} {c : Bool} {u : Bits} {d : Bool} {L R M N : Levels},
+  Fixed B s b t c L R → Fixed B t c u d M N → Fixed B s b u d (L ++ M) (R ++ N)
+def Torque.layer : Board → Bool → List Hop → Prop :=
+fun B b l => List.Pairwise apart l ∧ ∀ p ∈ l, B (src p) ∧ B (dst p) ∧ color (src p) = b
+Torque.allHeights {D : List Site} (nd : D.Nodup) (bal : Balanced D) (cn : Connected (disk D)) (solid : Solid D)
+  (nt : NontrivialBase (disk D)) :
+  (∀ (L R : Levels),
+      Tiled (disk D) L →
+        Tiled (disk D) R → List.length L = List.length R → (quarters L = quarters R ↔ AfterPadding (disk D) L R)) ↔
+    ¬Obstructed D
+Torque.noNeckEveryHeight {D : List Site} {L R : Levels} (nd : D.Nodup) (bal : Balanced D) (cn : Connected (disk D))
+  (solid : Solid D) (nt : NontrivialBase (disk D)) (nn : NoNeck D) (h : Tiled (disk D) L) (k : Tiled (disk D) R)
+  (m : List.length L = List.length R) : quarters L = quarters R ↔ AfterPadding (disk D) L R
+'Torque.allHeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torque.noNeckEveryHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 289 project modules over 8 direct external imports
+Kernel replay passed for 25913 declarations.

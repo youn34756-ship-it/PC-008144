@@ -1,0 +1,6 @@
+2 1 {'degree': 1}
+4 4 {'degree': 4}
+6 24 {'degree': 13, 'fork': 6, 'neck': 5}
+8 227 {'degree': 64, 'fork': 98, 'neck': 50, 'twin': 15}
+10 2524 {'degree': 338, 'fork': 1482, 'isomorphism': 7, 'neck': 654, 'twin': 43}
+12 30970 {'degree': 1836, 'fork': 21536, 'isomorphism': 166, 'neck': 6455, 'twin': 977}
